@@ -1,0 +1,304 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "process_bytes": 268435456,
+  "worker_count": 1,
+  "file_bytes": 524288,
+  "phases": [
+    {
+      "phase": "version",
+      "user_s": 0.0024449999999999997,
+      "system_s": 0.0024619999999999998,
+      "peak_rss_kib": 10624,
+      "wall_ns": 6652169,
+      "status": 0,
+      "bytes": 42
+    },
+    {
+      "phase": "revision",
+      "user_s": 0.0018969999999999998,
+      "system_s": 0.0,
+      "peak_rss_kib": 10624,
+      "wall_ns": 2412738,
+      "status": 0,
+      "bytes": 41
+    },
+    {
+      "phase": "worktree",
+      "user_s": 0.00241,
+      "system_s": 0.0,
+      "peak_rss_kib": 10624,
+      "wall_ns": 4609073,
+      "status": 0,
+      "bytes": 0
+    },
+    {
+      "phase": "plunit",
+      "user_s": 0.116465,
+      "system_s": 0.004314,
+      "peak_rss_kib": 12536,
+      "wall_ns": 129972067,
+      "status": 0,
+      "bytes": 0
+    },
+    {
+      "phase": "export",
+      "user_s": 0.072613,
+      "system_s": 0.004158,
+      "peak_rss_kib": 12592,
+      "wall_ns": 78302104,
+      "status": 0,
+      "bytes": 21946
+    },
+    {
+      "phase": "transpile",
+      "user_s": 0.021556,
+      "system_s": 0.003922,
+      "peak_rss_kib": 10624,
+      "wall_ns": 27484660,
+      "status": 0,
+      "bytes": 10244
+    },
+    {
+      "phase": "generate",
+      "user_s": 0.015316,
+      "system_s": 0.003839,
+      "peak_rss_kib": 10624,
+      "wall_ns": 21323114,
+      "status": 0,
+      "bytes": 62694
+    },
+    {
+      "phase": "direct_and_kernel",
+      "user_s": 0.254909,
+      "system_s": 0.069573,
+      "peak_rss_kib": 24404,
+      "wall_ns": 324904514,
+      "status": 0,
+      "bytes": 31057
+    },
+    {
+      "phase": "portable_and_oracle",
+      "user_s": 0.036823,
+      "system_s": 0.008398,
+      "peak_rss_kib": 11776,
+      "wall_ns": 46570002,
+      "status": 0,
+      "bytes": 356,
+      "result": {
+        "cases": 508,
+        "steps": 823,
+        "observations": 963,
+        "by_property": {
+          "explicit_mean": 4,
+          "priority_countdown": 160,
+          "clear_wins": 96,
+          "parity": 48,
+          "strict_cut": 28,
+          "dead_band": 392,
+          "tent": 16,
+          "gated_update": 32,
+          "rotation": 14,
+          "reset_impulse": 12,
+          "freeze": 10,
+          "reset_veto": 5,
+          "delayed_feedback": 6
+        },
+        "rejected": [
+          "inclusive cut",
+          "7 invalid inputs"
+        ]
+      }
+    },
+    {
+      "phase": "comparison",
+      "user_s": 0.24975599999999998,
+      "system_s": 0.015968,
+      "peak_rss_kib": 12436,
+      "wall_ns": 267304119,
+      "status": 0,
+      "bytes": 1690,
+      "result": [
+        {
+          "body_cpu_s": 0.0009059289999999998,
+          "evaluations_per_pass": 250,
+          "mode": "direct",
+          "public_cpu_s": 0.013154812999999987,
+          "source": "threshold"
+        },
+        {
+          "body_cpu_s": 0.0010154939999999918,
+          "evaluations_per_pass": 250,
+          "mode": "kernel",
+          "public_cpu_s": 0.013829966000000013,
+          "source": "threshold"
+        },
+        {
+          "body_cpu_s": 0.0008725539999999976,
+          "evaluations_per_pass": 250,
+          "mode": "direct",
+          "public_cpu_s": 0.013001194999999993,
+          "source": "threshold_rules"
+        },
+        {
+          "body_cpu_s": 0.0009014860000000069,
+          "evaluations_per_pass": 250,
+          "mode": "kernel",
+          "public_cpu_s": 0.013594139000000005,
+          "source": "threshold_rules"
+        },
+        {
+          "body_cpu_s": 0.0008187390000000128,
+          "evaluations_per_pass": 250,
+          "mode": "direct",
+          "public_cpu_s": 0.013444870999999997,
+          "source": "threshold_graph"
+        },
+        {
+          "body_cpu_s": 0.000903005999999984,
+          "evaluations_per_pass": 250,
+          "mode": "kernel",
+          "public_cpu_s": 0.014324162000000001,
+          "source": "threshold_graph"
+        },
+        {
+          "body_cpu_s": 0.0006524180000000157,
+          "evaluations_per_pass": 128,
+          "mode": "direct",
+          "public_cpu_s": 0.013822000000000001,
+          "source": "timer"
+        },
+        {
+          "body_cpu_s": 0.0008255899999999872,
+          "evaluations_per_pass": 128,
+          "mode": "kernel",
+          "public_cpu_s": 0.014979193000000002,
+          "source": "timer"
+        },
+        {
+          "body_cpu_s": 0.0011794530000000247,
+          "evaluations_per_pass": 128,
+          "mode": "direct",
+          "public_cpu_s": 0.014794641999999997,
+          "source": "timer_tree"
+        },
+        {
+          "body_cpu_s": 0.0011690979999999795,
+          "evaluations_per_pass": 128,
+          "mode": "kernel",
+          "public_cpu_s": 0.013758507000000003,
+          "source": "timer_tree"
+        },
+        {
+          "body_cpu_s": 0.0021587940000000194,
+          "evaluations_per_pass": 128,
+          "mode": "direct",
+          "public_cpu_s": 0.021503632999999994,
+          "source": "timer_graph"
+        },
+        {
+          "body_cpu_s": 0.002096056000000013,
+          "evaluations_per_pass": 128,
+          "mode": "kernel",
+          "public_cpu_s": 0.022279857000000014,
+          "source": "timer_graph"
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "user_s": 0.031214,
+      "system_s": 0.003966,
+      "peak_rss_kib": 11264,
+      "wall_ns": 35801452,
+      "status": 0,
+      "bytes": 596,
+      "result": {
+        "states": [
+          2,
+          3
+        ],
+        "initial": [
+          true,
+          true
+        ],
+        "setup_evaluations": 2,
+        "results": [
+          {
+            "method": "shortest_first",
+            "words": 9,
+            "evaluations": 20,
+            "observations": 20,
+            "hits": [
+              [
+                [
+                  {
+                    "charge": false,
+                    "reset": false,
+                    "veto": false
+                  },
+                  {
+                    "charge": false,
+                    "reset": false,
+                    "veto": false
+                  }
+                ],
+                [
+                  [
+                    true,
+                    false
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ]
+              ]
+            ],
+            "unsplit": 8,
+            "cpu_ns": 61883
+          },
+          {
+            "method": "exhaustive",
+            "words": 72,
+            "evaluations": 272,
+            "observations": 272,
+            "hits": [
+              [
+                [
+                  {
+                    "charge": false,
+                    "reset": false,
+                    "veto": false
+                  },
+                  {
+                    "charge": false,
+                    "reset": false,
+                    "veto": false
+                  }
+                ],
+                [
+                  [
+                    true,
+                    false
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ]
+              ]
+            ],
+            "unsplit": 71,
+            "cpu_ns": 214492
+          }
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "swipl": "SWI-Prolog version 9.2.9 for x86_64-linux",
+  "revision": "af149ee075db9f8659a10b9fbd7d5eb70d6ed3b7",
+  "status": "",
+  "wall_ns": 949221893
+}
