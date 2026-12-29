@@ -1,0 +1,31 @@
+{
+  "domains": {
+    "bit": [false,true], "level": [0,1,2,3], "signal": [-4,-2,-1,0,1,2,4],
+    "frequency": [0,[1,2],1,[3,2],2,[5,2],3,4], "mod": [[-1,4],0,[1,4]]
+  },
+  "grid": [
+    [["mean"], {}, {"x":[-3,2],"y":[0,1]}, 1, "explicit_mean"],
+    [["timer","timer_tree","timer_graph","timer_slow","timer_fast"], {"left":"level"}, {"charge":"bit","reset":"bit","veto":"bit"}, 1, "priority_countdown"],
+    [["latch"], {"bit":"bit"}, {"set":"bit","clear":"bit"}, 2, "clear_wins"],
+    [["toggle"], {"bit":"bit"}, {"pulse":"bit"}, 3, "parity"],
+    [["veto"], {}, {"x":"bit","clear":"bit"}, 2, "clear_wins"],
+    [["threshold","threshold_low","threshold_rules","threshold_graph"], {}, {"x":"signal"}, 1, "strict_cut"],
+    [["hysteresis","hysteresis_low"], {"bit":"bit"}, {"x":"signal"}, 2, "dead_band"],
+    [["triangle","triangle_low"], {}, {"frequency":"frequency"}, 1, "tent"],
+    [["learner","learner_fast"], {"w":"level"}, {"enable":"bit","reward":"bit"}, 1, "gated_update"]
+  ],
+  "sequences": [
+    [["resonator","resonator_low"],{"x":0,"y":0},["drive","mod","reset"],
+     [[true,0,false],[true,0,false],[false,0,false],[true,[1,4],false],[false,[-1,4],false],[false,0,false],[true,0,true]],"rotation"],
+    [["resonator","resonator_low"],{"x":2,"y":-2},["drive","mod","reset"],
+     [[true,[1,4],true],[true,0,false],[false,0,false],[false,0,false],[false,0,false],[false,0,false]],"reset_impulse"],
+    [["learner","learner_fast"],{"w":1},["enable","reward"],
+     [[true,true],[true,true],[false,false],[true,false],[true,false]],"freeze"],
+    [["timer"],{"left":0},["charge","reset","veto"],
+     [[true,false,false],[true,false,false],[false,false,false],[true,false,true],[true,true,true]],"reset_veto"],
+    [["motif"],{"t":[{"left":0},{"veto":false}],"r":[{"x":0,"y":0},{}],"l":[{"w":1},{}]},
+     ["charge","reset","mod","enable"],[[true,false,0,false],[true,false,0,true],[true,false,0,false],[true,false,0,true],[true,false,0,false],[false,true,0,true]],"delayed_feedback"]
+  ],
+  "pilot": {"component":"timer","states":[2,3],"alphabet":{"charge":"bit","reset":"bit","veto":"bit"},"lengths":[1,2],"property":"first_different_on","baseline":"exhaustive"},
+  "comparison":{"forms":["threshold","threshold_rules","threshold_graph"],"cut":0,"inputs":[-4,-1,0,1,4],"repeats":50,"timer_forms":["timer","timer_tree","timer_graph"],"timer_repeats":4}
+}
