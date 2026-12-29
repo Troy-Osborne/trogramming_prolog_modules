@@ -1,0 +1,13 @@
+{
+  "observation_budget_per_pair": 128,
+  "word_limit": 32,
+  "fixed_order": "shortlex",
+  "models": [
+    {"name":"timer", "inputs":["charge","reset","veto"], "views":[[0]]},
+    {"name":"latch", "inputs":["set","clear"], "views":[[0]]},
+    {"name":"relay", "inputs":["charge","reset","veto","clear"], "views":[[1],[0,1]]},
+    {"name":"loop", "inputs":["charge","reset","clear"], "views":[[1],[0,1]]},
+    {"name":"ordered", "inputs":["charge","reset","clear"], "views":[[1],[0,1]]}
+  ],
+  "timer_versions":["timer","timer_tree","timer_graph"]
+}
