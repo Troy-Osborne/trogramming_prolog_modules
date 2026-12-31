@@ -31,6 +31,9 @@ declaration(decaying_bias,[pulse-bool,magnitude-i(0,6),extend-i(0,4),reset-bool,
   rel(reset_bias,reset,commit,slot(bias),choose(in(reset),0,ref(amplitude))),
   rel(gate,veto,readout,out(effective_bias),choose(in(veto),0,next(bias)))]).
 
+declaration(gated_relay,[pulse-bool,veto-bool],[on-bool],[],[],
+ [rel(gate,veto,readout,out(on),and(in(pulse),negate(in(veto))))]).
+
 declaration(relay,[pulse-bool],[on-bool],[],[],
  [rel(pass,propagate,readout,out(on),in(pulse))]).
 
@@ -43,8 +46,9 @@ topology(ordered_latch,[relay-[link(pulse_in,pulse,external(pulse))],
  latch-[link(set_wire,set,now(relay,on)),link(clear_in,clear,external(clear))]]).
 topology(delayed_latch,[relay-[link(pulse_in,pulse,external(pulse))],
  latch-[link(set_wire,set,delay(relay,on,false)),link(clear_in,clear,external(clear))]]).
-topology(feedback,[relay-[link(pulse_in,pulse,external(pulse))],
- latch-[link(set_wire,set,now(relay,on)),link(veto_wire,clear,delay(latch,on,false))]]).
+topology(feedback,[gated_relay-[link(pulse_in,pulse,external(pulse)),
+                               link(veto_wire,veto,delay(latch,on,false))],
+ latch-[link(set_wire,set,now(gated_relay,on)),link(clear_in,clear,external(clear))]]).
 net(Name,N) :-
     topology(Name,W),maplist(instance,W,Source),network_lower(Source,N,_).
 instance(K-W,K-instance(D,W)) :- law(K,D).

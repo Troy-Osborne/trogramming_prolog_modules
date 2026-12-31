@@ -53,7 +53,16 @@ def run(data, plans, steps, initial):
     if toggle({"enable": True, "pulse": True}, initial["enabled_toggle"]) != (
             {"bit": True}, {"on": True}):
         raise AssertionError("toggle")
-    return dict(steps=count, atomic_refusals=len(data["negative_cases"]))
+    wires = links("feedback")
+    current = {"gated_relay": [{}, {"veto": False}], "latch": [{"bit": False}, {}]}
+    observed = []
+    for _ in range(2):
+        current, outputs = network(steps, wires, {"pulse": True, "clear": False}, current)
+        observed.append([outputs[k]["on"] for k in wires])
+    if observed != [[True, True], [False, True]]:
+        raise AssertionError("reciprocal feedback", observed)
+    return dict(steps=count, atomic_refusals=len(data["negative_cases"]),
+                controls=["enabled_toggle", "delayed_feedback"])
 
 
 if __name__ == "__main__":

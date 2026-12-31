@@ -59,8 +59,13 @@ extras :-
     component_advance(T,tick,[pulse-true,enable-false],[bit-false],[bit-false],[on-false],[]),
     component_advance(T,tick,[pulse-true,enable-true],[bit-false],[bit-true],[on-true],[]),
     net(feedback,N),network_initial(N,S),
-    network_step(N,[pulse-true],S,V,[relay-[on-true],latch-[on-true]],[]),
-    network_step(N,[pulse-true],V,_,[relay-[on-true],latch-[on-false]],[]).
+    network_step(N,[pulse-true,clear-false],S,V,[gated_relay-[on-true],latch-[on-true]],[]),
+    network_step(N,[pulse-true,clear-false],V,_,[gated_relay-[on-false],latch-[on-true]],[]),
+    T=component(Id,IO,Slots,Params,Time,Source,Effects),
+    T2=component(id(enabled_toggle,2),IO,Slots,Params,Time,Source,Effects),
+    Id=id(enabled_toggle,1),identity(T,A),identity(T2,B),A\==B,
+    profile(enabled_toggle,P),relation_lower(P,T,witness(Rs,M)),
+    memberchk(rel(toggle,mode,commit,slot(bit),_),Rs),verify_mapping(T,M).
 replay :-
     json_read_dict(current_input,F,[value_string_as(atom)]),
     maplist(sequence,F.sequences,Counts),sum_list(Counts,Steps),
