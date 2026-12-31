@@ -1,0 +1,33 @@
+{
+  "schema": "dcl-nsr-design-relation-fixture/1",
+  "status": "illustrative_not_current_dcl_schema",
+  "profile": "directed_fixed_synchronous",
+  "component": {
+    "id": "decaying_bias_example/1",
+    "inputs": [
+      {"id":"pulse","kind":"event","domain":"bool","unit":"unit","clock":"tick"},
+      {"id":"magnitude","kind":"value","domain":{"integer":[0,6]},"unit":"unit","clock":"tick"},
+      {"id":"extend","kind":"value","domain":{"integer":[0,4]},"unit":"tick","clock":"tick"},
+      {"id":"reset","kind":"event","domain":"bool","unit":"unit","clock":"tick"},
+      {"id":"veto","kind":"event","domain":"bool","unit":"unit","clock":"tick"}
+    ],
+    "state": [
+      {"id":"bias","domain":{"integer":[0,6]},"initial":0,"stratum":"activity"},
+      {"id":"hold","domain":{"integer":[0,4]},"initial":0,"stratum":"activity"}
+    ],
+    "output": {"id":"effective_bias","domain":{"integer":[0,6]},"clock":"tick"},
+    "relations": [
+      {"id":"r_amplitude","source":"in:pulse","target":"slot:bias","role":"accumulate","law":"add magnitude on pulse"},
+      {"id":"r_duration","source":"in:pulse","target":"slot:hold","role":"accumulate","law":"add base duration 2 on pulse after decrement"},
+      {"id":"r_extend","source":"in:extend","target":"slot:hold","role":"modulate","law":"extend only when pulse or old hold positive"},
+      {"id":"r_hold","source":"derived:hold_candidate","target":"derived:bias_decay","role":"modulate","law":"hold bias while candidate duration positive, else decrement"},
+      {"id":"r_reset_hold","source":"in:reset","target":"slot:hold","role":"reset","law":"dominates all contributions"},
+      {"id":"r_reset_bias","source":"in:reset","target":"slot:bias","role":"reset","law":"dominates all contributions"},
+      {"id":"r_out","source":"next:bias","target":"out:effective_bias","role":"propagate","law":"read successor"},
+      {"id":"r_gate","source":"in:veto","target":"out:effective_bias","role":"veto","law":"zero output only, never modifies state"}
+    ],
+    "schedule":"snapshot_then_derive_candidate_then_readout_validate_then_atomic_commit",
+    "update_policy":"one_total_assignment_per_slot; explicit reset priority; typed bounded accumulation",
+    "reserved_not_executable":["mutable_edges","edge_lock","edge_unlock","bidirectional_coupling","symbolic_effect_proposal"]
+  }
+}

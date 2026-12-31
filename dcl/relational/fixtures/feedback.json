@@ -1,0 +1,22 @@
+{
+  "schema":"nsr-neural-symbolic-fixture/1",
+  "status":"proposed_development_interface_not_existing_API",
+  "query_catalogue":{"threshold_gt/1":{"required":["score","cut"],"domain":"integer 0..4; score null only if evidence explicitly unknown","answer":"score strictly greater than cut"}},
+  "encoding":{"answer_true":{"valid":true,"pulse":true},"answer_false":{"valid":true,"pulse":false},"unknown":{"valid":false,"pulse":false},"rejected":{"valid":false,"pulse":false},"timeout":{"valid":false,"pulse":false},"note":"Invalid status does not mean the answer was false; retain reason. Pulse is a separate gating field."},
+  "timing":{"reply_delay_ticks":1,"expiry_tick":2,"note":"Each isolated case starts at tick 0 with latch false. Accept exact correlation at tick 1 or 2, unless already consumed; valid true sets latch."},
+  "cases":[
+    {"id":"true","request":{"request_id":"r1","query_type":"threshold_gt/1","payload":{"score":3,"cut":2},"evidence":"observed","tick":0},"reply":{"request_id":"r1","status":"answer","value":true,"tick":1},"expected":{"valid":true,"pulse":true,"latch":true}},
+    {"id":"equal_is_false","request":{"request_id":"r2","query_type":"threshold_gt/1","payload":{"score":2,"cut":2},"evidence":"observed","tick":0},"reply":{"request_id":"r2","status":"answer","value":false,"tick":1},"expected":{"valid":true,"pulse":false,"latch":false}},
+    {"id":"zero_observed","request":{"request_id":"r3","query_type":"threshold_gt/1","payload":{"score":0,"cut":0},"evidence":"observed","tick":0},"reply":{"request_id":"r3","status":"answer","value":false,"tick":1},"expected":{"valid":true,"pulse":false,"latch":false}},
+    {"id":"unknown","request":{"request_id":"r4","query_type":"threshold_gt/1","payload":{"score":null,"cut":2},"evidence":"unknown","tick":0},"reply":{"request_id":"r4","status":"unknown","value":null,"tick":1},"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"timed_out","request":{"request_id":"r5","query_type":"threshold_gt/1","payload":{"score":3,"cut":2},"evidence":"observed","tick":0},"reply":{"request_id":"r5","status":"timeout","value":null,"tick":2},"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"wrong_id","request":{"request_id":"r6","query_type":"threshold_gt/1","payload":{"score":3,"cut":2},"evidence":"observed","tick":0},"reply":{"request_id":"spoof","status":"answer","value":true,"tick":1},"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"late","request":{"request_id":"r7","query_type":"threshold_gt/1","payload":{"score":3,"cut":2},"evidence":"observed","tick":0},"reply":{"request_id":"r7","status":"answer","value":true,"tick":3},"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"unsupported_query","request":{"request_id":"r8","query_type":"arbitrary_goal","payload":{"goal":"not_admitted"},"evidence":"observed","tick":0},"reply":{"request_id":"r8","status":"rejected","value":null,"tick":1},"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"malformed","request":{"request_id":"r9","query_type":"threshold_gt/1","payload":{"score":5,"cut":2},"evidence":"observed","tick":0},"reply":{"request_id":"r9","status":"rejected","value":null,"tick":1},"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"no_reply_control","request":{"request_id":"r10","query_type":"threshold_gt/1","payload":{"score":3,"cut":2},"evidence":"observed","tick":0},"reply":null,"expected":{"valid":false,"pulse":false,"latch":false}},
+    {"id":"duplicate","request":{"request_id":"r11","query_type":"threshold_gt/1","payload":{"score":3,"cut":2},"evidence":"observed","tick":0},"already_consumed":["r11"],"reply":{"request_id":"r11","status":"answer","value":true,"tick":2},"expected":{"valid":false,"pulse":false,"latch":false}}
+  ],
+  "negative_tests_to_add":["reply before request","reply schema wrong type","unknown with non-null answer","answer with null value","stale revision","unauthorized origin","duplicate request ID","sham reply matched ID but wrong verified truth"],
+  "authority":"fixtures are data only. Native whitelist answers must be independently checked. A correctly correlated message alone does not establish truth."
+}

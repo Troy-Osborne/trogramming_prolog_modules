@@ -1,0 +1,89 @@
+{
+  "schema":"dcl-nsr-development-traces/1",
+  "note":"Literal vectors. Each row [input frame, expected successor, expected output]. Initial state supplied per sequence. All inputs exact.",
+  "sequences":[
+    {
+      "id":"terminating_timer", "law":"terminating_timer", "inputs":["charge_count","reset","veto"], "state":["remaining"], "outputs":["active"], "initial":[0],
+      "steps":[
+        [[2,false,false],[4],[true]],
+        [[1,false,false],[5],[true]],
+        [[2,false,true],[0],[false]],
+        [[1,false,false],[2],[true]],
+        [[0,false,false],[1],[true]],
+        [[0,false,false],[0],[false]],
+        [[2,true,false],[0],[false]],
+        [[0,false,false],[0],[false]]
+      ]
+    },
+    {
+      "id":"bias_modulation", "law":"decaying_bias", "inputs":["pulse","magnitude","extend","reset","veto"], "state":["bias","hold"], "outputs":["effective_bias"], "initial":[0,0],
+      "steps":[
+        [[true,3,0,false,false],[3,2],[3]],
+        [[false,6,2,false,false],[3,3],[3]],
+        [[false,0,0,false,true],[3,2],[0]],
+        [[false,0,0,false,false],[3,1],[3]],
+        [[false,0,0,false,false],[2,0],[2]],
+        [[false,0,4,false,false],[1,0],[1]],
+        [[true,6,4,false,false],[6,4],[6]],
+        [[true,5,4,true,true],[0,0],[0]],
+        [[false,6,0,false,false],[0,0],[0]]
+      ]
+    },
+    {
+      "id":"veto_is_not_pause", "law":"decaying_bias", "inputs":["pulse","magnitude","extend","reset","veto"], "state":["bias","hold"], "outputs":["effective_bias"], "initial":[4,0],
+      "steps":[
+        [[false,0,0,false,true],[3,0],[0]],
+        [[false,0,0,false,true],[2,0],[0]],
+        [[false,0,0,false,false],[1,0],[1]]
+      ]
+    },
+    {
+      "id":"existing_timer_regression", "law":"existing_timer", "inputs":["charge","reset","veto"], "state":["left"], "outputs":["on"], "initial":[0],
+      "steps":[
+        [[true,false,false],[2],[true]],
+        [[true,false,true],[2],[false]],
+        [[false,false,false],[1],[true]],
+        [[true,true,true],[0],[false]]
+      ]
+    },
+    {
+      "id":"ordered_relay_latch", "law":"ordered_latch", "inputs":["pulse","clear"], "state":["bit"], "outputs":["relay","latch"], "initial":[false],
+      "steps":[
+        [[true,false],[true],[true,true]],
+        [[false,true],[false],[false,false]],
+        [[true,false],[true],[true,true]],
+        [[false,false],[true],[false,true]],
+        [[true,true],[false],[true,false]],
+        [[false,false],[false],[false,false]]
+      ]
+    },
+    {
+      "id":"delayed_relay_latch", "law":"delayed_latch", "inputs":["pulse","clear"], "state":["bit","pending_set"], "outputs":["relay","latch"], "initial":[false,false],
+      "steps":[
+        [[true,false],[false,true],[true,false]],
+        [[false,true],[false,false],[false,false]],
+        [[true,false],[false,true],[true,false]],
+        [[false,false],[true,false],[false,true]],
+        [[true,true],[false,true],[true,false]],
+        [[false,false],[true,false],[false,true]]
+      ]
+    }
+  ],
+  "negative_cases":[
+    {"id":"unknown_charge","law":"terminating_timer","initial":[3],"frame":["unknown",false,false],"expected":"reject_atomic"},
+    {"id":"negative_charge","law":"terminating_timer","initial":[3],"frame":[-1,false,false],"expected":"reject_atomic"},
+    {"id":"nonbool_veto","law":"terminating_timer","initial":[3],"frame":[1,false,0],"expected":"reject_atomic"},
+    {"id":"missing_input","law":"decaying_bias","initial":[3,2],"frame":[true,2,1,false],"expected":"reject_atomic"},
+    {"id":"amplitude_out_of_range","law":"decaying_bias","initial":[3,2],"frame":[true,7,1,false,false],"expected":"reject_atomic"},
+    {"id":"expired_input","law":"decaying_bias","initial":[3,2],"frame":[true,2,"expired",false,false],"expected":"reject_atomic"},
+    {"id":"absent_pulse","law":"ordered_latch","initial":[false],"frame":["absent",false],"expected":"reject_atomic"}
+  ],
+  "structural_negatives":[
+    {"id":"same_tick_cycle","expected":"reject_admission"},
+    {"id":"two_unresolved_drivers","expected":"reject_admission"},
+    {"id":"equal_rule_priorities","expected":"reject_admission"},
+    {"id":"unknown_relation_role","expected":"reject_admission"},
+    {"id":"implicit_clock_conversion","expected":"reject_admission"},
+    {"id":"unauthorised_dynamic_edge_change","expected":"reject_admission"}
+  ]
+}
